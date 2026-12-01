@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO HERO - ECOQUEST</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div id="startScreen">
+        <div class="start-card">
+            <h1>ECO <span>HERO</span></h1>
+            <h2>ECOQUEST – SAVE THE PLANET</h2>
+            <p>YOUR WORLD. YOUR MISSION. OUR PLANET.</p>
+            <p>Learn the controls on Day 1, then complete 50 EcoQuests across 5 seasonal levels within 10 days.</p>
+
+            <button id="startBtn">START ADVENTURE</button>
+            <button id="instructionsBtn">GAME INSTRUCTIONS</button>
+
+            <div id="instructions" class="hidden">
+                W A S D – Move<br>
+                Mouse – Look around<br>
+                SPACE – Jump<br>
+                E – Gather, repair, harvest, talk<br>
+                P – Pick up litter<br>
+                T – Recycle litter at a bin<br>
+                F – Eat fruit or farm food<br>
+                N – Sleep in a house at night<br>
+                B – Build and craft eco-bricks
+            </div>
+        </div>
+    </div>
+
+    <div id="gameUI" class="hidden">
+
+        <header class="topbar">
+            <div class="player">
+                <span>🌿</span>
+                <div>
+                    <b>EcoHero</b>
+                    <small>Planet Guardian</small>
+                </div>
+            </div>
+
+            <div class="meters">
+                HEALTH
+                <div class="meter"><i id="healthBar"></i></div>
+                ENERGY
+                <div class="meter energy"><i id="energyBar"></i></div>
+            </div>
+
+            <div class="scorebox">
+                SCORE <b id="score">0</b>
+                <small>LEVEL <span id="level">1</span></small>
+            </div>
+            <button id="buildBtn" class="build-header-button">🏡 BUILD (B)</button>
+        </header>
+
+        <div id="survivalPanel" class="survival-panel">
+            <div>HUNGER <span id="hungerValue">100%</span></div>
+            <div class="survival-meter"><i id="hungerBar"></i></div>
+            <div>🌙 <span id="clockValue">DAY 1 · 08:00</span> <span id="seasonValue">SPRING</span></div>
+            <div class="resources">
+                🪵 <span id="woodCount">0</span>
+                🟫 <span id="soilCount">0</span>
+                🧱 <span id="brickCount">0</span>
+                🍎 <span id="foodCount">0</span>
+            </div>
+        </div>
+
+        <div id="mapPanel">
+            <b>WORLD MAP</b>
+            <canvas id="worldMap" width="160" height="160" aria-label="Map with a red route to the active quest"></canvas>
+            <small>● YOU　━ RED ROUTE　■ VILLAGE</small>
+        </div>
+
+        <aside class="quest-panel">
+            <b id="campaignValue">DAY 1 / 10 · LEVEL 1 / 5 · CHALLENGE 1 / 10</b>
+            <b>CURRENT ECOQUEST</b>
+            <h3 id="questName">Forest Guardian</h3>
+            <p id="questText">Plant trees to restore the forest.</p>
+            <small id="questRoute">FROM: YOU → TO: QUEST LOCATION</small>
+            <small id="questLocation">LOCATION: VILLAGE</small>
+
+            <div class="progress">
+                <i id="questProgress"></i>
+            </div>
+
+            <small id="progressText">0 / 5 actions</small>
+        </aside>
+
+        <div class="bottom-left">
+            <b>INVENTORY</b>
+            <div class="inventory">
+                🌱 <span id="seedCount">5</span>
+                🗑️ <span id="wasteCount">0</span>
+            </div>
+            <div class="inventory">
+                🪨 <span id="stoneCount">0</span>
+                ♻️ <span id="recycledCount">0</span>
+            </div>
+            <p>WASD move · E interact · P pick litter · T bin · F eat · N sleep</p>
+        </div>
+
+        <div id="buildPanel" class="hidden">
+            <h3>VILLAGE WORKSHOP</h3>
+            <p>Gather materials, craft bricks, and restore the village.</p>
+
+            <button data-build="tree">🌳 Tree</button>
+            <button data-build="bin">♻️ Recycling Bin</button>
+            <button data-build="solar">☀️ Solar Panel</button>
+            <button data-build="wind">🌬️ Wind Turbine</button>
+            <button data-build="house">🧱 Eco-brick House (5 bricks)</button>
+            <button data-build="farm">🌱 Crop Plot (2 soil)</button>
+            <button id="craftBtn">CRAFT 2 ECO-BRICKS (2 wood + 2 soil + 1 stone)</button>
+
+            <button id="closeBuild">CLOSE</button>
+        </div>
+
+        <div id="tutorialScreen" class="hidden">
+            <div class="modal-card tutorial-card">
+                <small id="tutorialStep">DAY 1 ORIENTATION · 1 / 4</small>
+                <h2 id="tutorialTitle">Welcome, Guardian</h2>
+                <p id="tutorialText"></p>
+                <button id="tutorialNext">NEXT</button>
+            </div>
+        </div>
+
+        <div id="deathScreen" class="hidden">
+            <div class="modal-card">
+                <h1>🌱</h1>
+                <h2 id="deathTitle">Campaign over</h2>
+                <p id="deathText">Your guardian's journey ended.</p>
+                <button id="restartBtn">RESTART WORLD</button>
+            </div>
+        </div>
+
+        <div id="toast"></div>
+        <div id="crosshair">＋</div>
+
+        <div id="missionComplete" class="hidden">
+            <div class="modal-card">
+                <h1>🌍</h1>
+                <h2>PLANET PROTECTOR!</h2>
+                <p id="completeText">You helped save the planet.</p>
+                <h3 id="finalScore">TOTAL SCORE: 400</h3>
+                <button id="continueBtn">CONTINUE EXPLORING</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="loading">LOADING ECOQUEST WORLD...</div>
+
+    <script type="module" src="game.js"></script>
+
+</body>
+</html>
